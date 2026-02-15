@@ -13,11 +13,22 @@ from . import agents
 
 
 gym.register(
-    id="Template-Gonkooster-Direct-v0",
+    id="Booster-T1-v0",
     entry_point=f"{__name__}.gonkooster_env:GonkoosterEnv",
     disable_env_checker=True,
     kwargs={
         "env_cfg_entry_point": f"{__name__}.gonkooster_env_cfg:GonkoosterEnvCfg",
+        "skrl_amp_cfg_entry_point": f"{agents.__name__}:skrl_amp_cfg.yaml",
+        "skrl_cfg_entry_point": f"{agents.__name__}:skrl_ppo_cfg.yaml",
+    },
+)
+
+gym.register(
+    id="Jetbot-v0",
+    entry_point=f"{__name__}.jetbot_env:JetBotEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.jetbot_env_cfg:JetBotEnvCfg",
         "skrl_amp_cfg_entry_point": f"{agents.__name__}:skrl_amp_cfg.yaml",
         "skrl_cfg_entry_point": f"{agents.__name__}:skrl_ppo_cfg.yaml",
     },
